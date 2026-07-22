@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ur-PK" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1565c0">
+  <meta name="description" content="AI Lesson Plan Generator aur Teacher Diary. Auto Lesson Plan, Save, Edit, Download, Share. By M Ijaz GHS 124NB">
+  <meta name="keywords" content="teacher diary, lesson plan, pakistan, school, education, M Ijaz GHS 124NB">
+  <meta name="author" content="M Ijaz GHS 124NB">
+  
+  <!-- PWA Tags -->
+  <title>AI Teacher Diary & Lesson Plan</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png"> <!-- iPhone ke liye -->
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 AI Teacher Diary & Lesson Plan</h1>
+    <p>Watermark: <b>M Ijaz GHS 124NB</b></p>
+  </header>
+
+  <div class="mode-switch">
+    <button id="teacherMode" class="mode-btn active">👨‍🏫 Teacher Mode</button>
+    <button id="headMode" class="mode-btn">👨‍💼 Headmaster Dashboard</button>
+  </div>
+
+  <!-- TEACHER MODE -->
+  <main id="teacherPanel">
+    <section class="card">
+      <h2>Teacher Info</h2>
+      <input type="text" id="teacherName" placeholder="Teacher ka Naam" required>
+      <select id="classSelect" required>
+        <option value="">Class Select karein</option>
+        <option>Kachi</option><option>1st</option><option>2nd</option><option>3rd</option>
+        <option>4th</option><option>5th</option><option>6th</option><option>7th</option>
+        <option>8th</option><option>9th</option><option>10th</option>
+      </select>
+      <input type="text" id="subject" placeholder="Subject: Urdu, Math, Science..." required>
+    </section>
+
+    <section class="card">
+      <h2>AI Lesson Plan Generator</h2>
+      <input type="date" id="lessonDate">
+      <input type="text" id="topic" placeholder="Topic likhein: Maslan 'Tasneef'">
+      <button id="generateBtn">✨ AI Lesson Plan Generate Karein</button>
+    </section>
+
+    <section class="card" id="lessonOutput" style="display:none;">
+      <h2>Generated Lesson Plan</h2>
+      <div id="lessonContent" contenteditable="true"></div>
+      <div class="btn-group">
+        <button id="saveBtn">💾 Save to Diary</button>
+        <button id="downloadBtn">📥 Download TXT</button>
+        <button id="shareBtn">📤 Share</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📖 My Teacher Diary</h2>
+      <input type="month" id="filterMonth" style="margin-bottom:10px;"> <!-- Naya: Month Filter -->
+      <div id="diaryList"></div>
+    </section>
+  </main>
+
+  <!-- HEADMASTER MODE -->
+  <main id="headPanel" style="display:none;">
+    <section class="card">
+      <h2>👨‍💼 Headmaster Dashboard</h2>
+      <p>Teachers ke lesson plans check karke remark dein</p>
+    </section>
+    <div id="allDiaries"></div>
+  </main>
+
+  <footer>
+    <p>© 2026 <b>M Ijaz GHS 124NB</b> - AI Powered</p>
+  </footer>
+
+  <!-- SW Register -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW Registered:', reg.scope))
+          .catch(err => console.log('SW Failed:', err));
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
