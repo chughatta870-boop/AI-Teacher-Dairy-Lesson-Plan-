@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+* {
+  margin:0; 
+  padding:0; 
+  box-sizing:border-box; 
+  font-family:'Noto Nastaliq Urdu', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:#e3f2fd; 
+  color:#0d47a1; 
+  line-height:1.8; 
+  padding-bottom:80px; /* Footer ke liye zyada space */
+}
+
+header {
+  background:linear-gradient(135deg,#1565c0,#1976d2); 
+  color:white; 
+  padding:15px; 
+  text-align:center; 
+  position:sticky; 
+  top:0; 
+  z-index:10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size:1.2rem;
+  font-weight: 700;
+}
+
+header p b {
+  color: #ffeb3b; /* Watermark highlight */
+}
+
+.mode-switch {
+  display:flex; 
+  background:#bbdefb;
+  position: sticky;
+  top: 75px; /* Header ke neeche chipak jaye */
+  z-index: 9;
+}
+
+.mode-btn {
+  flex:1; 
+  padding:12px; 
+  border:none; 
+  background:transparent; 
+  font-weight:bold; 
+  cursor:pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.mode-btn.active {
+  background:#1565c0; 
+  color:white;
+  border-bottom: 3px solid #ffeb3b; /* Active tab line */
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto; /* Center me aa jaye */
+}
+
+.card {
+  background:white; 
+  border-radius:12px; 
+  padding:15px; 
+  margin:15px; 
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  border-right: 4px solid #1565c0; /* Left side color bar */
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card h2 {
+  color: #1565c0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+input, select, textarea {
+  width:100%; 
+  padding:10px; 
+  margin:8px 0; 
+  border:1px solid #90caf9; 
+  border-radius:8px; 
+  font-size:1rem; 
+  text-align:right;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #1565c0;
+  box-shadow: 0 0 0 2px rgba(21,101,192,0.2);
+}
+
+button {
+  background:#1565c0; 
+  color:white; 
+  border:none; 
+  padding:10px 15px; 
+  border-radius:8px; 
+  cursor:pointer; 
+  margin:5px; 
+  font-weight:bold;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background:#0d47a1;
+  transform: scale(1.05);
+}
+
+.btn-group {
+  display:flex; 
+  flex-wrap:wrap;
+  gap: 8px; /* Buttons ke darmiyan space */
+}
+
+#lessonContent {
+  min-height:250px; 
+  border:1px dashed #90caf9; 
+  padding:10px; 
+  border-radius:8px; 
+  background:#f5f9ff; 
+  text-align:right;
+  line-height: 2;
+}
+
+.diary-item {
+  border:1px solid #bbdefb; 
+  padding:10px; 
+  margin:8px 0; 
+  border-radius:8px;
+  background: #f5f9ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.remark-btn {
+  background:#ff9800; 
+  margin:3px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.remark-btn.excellent {
+  background:#4caf50;
+}
+
+.remark-btn.good {
+  background:#2196f3;
+}
+
+.remark-btn.avg {
+  background:#ff9800;
+}
+
+footer {
+  background:#1565c0; 
+  color:white; 
+  text-align:center; 
+  padding:10px; 
+  position:fixed; 
+  bottom:0; 
+  width:100%;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  header h1 { font-size: 1rem; }
+  .mode-btn { font-size: 0.9rem; padding: 10px; }
+  .card { margin: 10px; padding: 12px; }
+  .btn-group { flex-direction: column; }
+  .btn-group button { width: 100%; }
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeIn 0.3s ease-in;
+}
